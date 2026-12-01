@@ -80,8 +80,8 @@ flowchart LR
         direction TB
         G7["G7"]
         G10["G10"]
-        G20["G20"]
-        G21["G21"]
+        G6["G6"]
+        G5["G5"]
         G0["G0"]
         G3["G3"]
     end
@@ -103,8 +103,8 @@ flowchart LR
 
     G7 --> IN1
     G10 --> IN2
-    G20 --> IN3
-    G21 --> IN4
+    G6 --> IN3
+    G5 --> IN4
     IN1 --> OA
     IN2 --> OA
     IN3 --> OB
@@ -116,7 +116,7 @@ flowchart LR
 
     classDef pin fill:#e2edfb,stroke:#2e6fd8,color:#111
     classDef part fill:#eeeeee,stroke:#333,color:#111
-    class G7,G10,G20,G21,G0,G3,IN1,IN2,IN3,IN4,OA,OB pin
+    class G7,G10,G6,G5,G0,G3,IN1,IN2,IN3,IN4,OA,OB pin
     class ML,MR,SV,DIV part
     style C3 fill:none,stroke:#888
     style DRV fill:none,stroke:#888
@@ -127,60 +127,66 @@ flowchart LR
 | G0 | Servo plug | Steering |
 | G3 | Middle of the 47k / 10k divider | Battery level |
 | G7, G10 | Motor driver IN1, IN2 | Left motor |
-| G20, G21 | Motor driver IN3, IN4 | Right motor |
+| G6, G5 | Motor driver IN3, IN4 | Right motor |
 
 * G2, G8 and G9 stay empty. The brain checks them at startup, so using them can stop it from booting.
 
 ## The Main Board
 
 * 5 x 7 cm perf board. Parts are soldered in and joined by bare wire underneath.
-* Holes are counted from the back edge (0 to 23) and from the right edge (0 to 17). Seen from above:
+* Holes are named by row and column: rows A (back) to X (front), columns 1 (left) to 18 (right).
+* The full board is in KiCad: `kicad/main-board/main-board.kicad_pcb`.
+* Every wire, with where it goes and why, is in `docs/guides/main-board-wiring.pdf`.
+
+Seen from above. Each letter is a pin of that part; `.` is an empty hole.
 
 ```text
-                       FRONT
-      +------------------------------------------------------+
-   23 |      [servo ]                                        |
-   22 |                              +---------------------+ |
-   21 |                              |                     | |
-   20 |                              |        brain        | |
-   19 |                              |      ESP32-C3       | |
-   18 |                     [C]      |    on 2 sockets     | |
-   17 |                     [C]      |                     | |
-   16 |                              +---------------------+ |
-   15 |                                                      |
-   14 |      +---------+                                     |
-   13 |      |         |                                     |
-   12 |      |   5V    |                                     |
-   11 |      |  board  |                                     |
-   10 |      |         |       +---------------+             |
-    9 |      |         |       |               |             |
-    8 |      +---------+       |     motor     |             |
-    7 |                        |    driver     |             |
-    6 |                        |               |             |
-    5 |                        +---------------+             |
-    4 |                                                      |
-    3 |                                                      |
-    2 |   [power ]             [L motor]   [R motor]         |
-    1 |                                                      |
-    0 |                                                      |
-      +------------------------------------------------------+
-       17 16 15 14 13 12 11 10 9  8  7  6  5  4  3  2  1  0
-  left side             BACK              right side
+        1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18
+   X     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .     FRONT
+   W     .  .  .  .  .  .  .  .  .  .  E  E  E  E  E  E  E  E
+   V     .  S  .  .  .  .  .  .  .  .  .  1  .  .  1  .  .  .
+   U     .  S  .  .  .  .  .  .  .  .  .  .  .  .  4  .  .  .
+   T     .  S  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+   S     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+   R     .  .  .  .  .  .  .  .  .  .  .  .  .  .  4  .  .  .
+   Q     .  .  .  .  .  .  .  .  .  .  E  E  E  E  E  E  E  E
+   P     C  .  C  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+   O     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+   N     .  .  .  .  .  .  .  .  .  .  D  D  D  D  D  D  .  .
+   M     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+   L     .  .  M  .  .  .  M  .  .  .  .  .  .  .  .  .  .  .
+   K     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+   J     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+   I     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+   H     .  .  .  .  .  .  .  .  .  .  D  D  D  D  D  D  .  .
+   G     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+   F     .  .  M  .  .  .  M  .  .  .  .  .  .  .  .  .  .  .
+   E     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+   D     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+   C     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
+   B     B  .  B  .  .  .  .  .  .  L  .  L  .  R  .  R  .  .
+   A     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .     BACK
+        1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18
 ```
 
-| Part | Holes (from back, from right) |
-| --- | --- |
-| Screw terminals (row 2) | right motor 3 and 5, left motor 7 and 9, power + 14, GND 16 |
-| Motor driver | rows 5 and 10, holes 4 to 9 |
-| 5V board | IN- (8,12), IN+ (8,15), OUT- (14,12), OUT+ (14,15) |
-| Capacitor (C) | + (17,10), - (18,10) |
-| Brain sockets | rows 16 and 22, holes 0 to 7 |
-| Battery resistors (under the brain) | 47k (19,3) to (19,5), 10k (20,5) to (20,3) |
-| Servo plug | row 23, holes 13 to 15, pins point forward |
+| Letter | Part | Holes |
+| --- | --- | --- |
+| E | ESP32-C3 brain, on 2 sockets, USB toward column 11 | W11 to W18 (5V, GND, 3V3, G4, G3, G2, G1, G0), Q11 to Q18 (G5, G6, G7, G8, G9, G10, G20, G21) |
+| D | DRV8833 motor driver, on 2 sockets | N11 to N16 (IN4, IN3, GND, VCC, IN2, IN1), H11 to H16 (EEP, OUT1, OUT2, OUT3, OUT4, ULT) |
+| M | Mini360 5V board, on 4 sockets | IN- F3, IN+ F7, OUT- L3, OUT+ L7 |
+| B | Battery screw terminal | - B1, + B3 |
+| L | Left motor screw terminal | B10 (OUT1), B12 (OUT2) |
+| R | Right motor screw terminal | B14 (OUT3), B16 (OUT4) |
+| S | Servo plug | GND T2, 5V U2, signal V2 |
+| C | 470uF capacitor | - P1 (stripe), + P3 |
+| 4 | 47k resistor | R15 (battery +) to U15 (G3) |
+| 1 | 10k resistor | V15 (G3) to V12 (GND) |
 
-* Wires underneath never cross.
-* Two wires run on top: 5V to the servo plug, and battery + to the battery resistors.
-* Every wire is in the 3D model: `blender/rc_car.blend`, collection "Wires".
+* Wires underneath never cross. Where a wire passes a pin, it is soldered to it.
+* Two insulated wires run on top, under the brain and the driver (solder them before plugging those in):
+  * 3.3V: S13 to J11, so the driver's EEP pin is on.
+  * Battery +: L10 to N10, a short hop over the ground wire.
+* The motor and battery wires clamp into screw terminals, no plugs.
 
 ## How The Parts Bolt Together
 
@@ -308,9 +314,7 @@ flowchart LR
 
 | Problem | Plan |
 | --- | --- |
-| G21 is also a debug pin, so the right motor may twitch at power on. | Turn on with the wheels off the ground. Move the pin if it bothers us. |
 | Screw terminal pins may not fit the perf board holes. | Drill those holes with a 1.2 mm bit. |
-| The plate posts assume the board's corner holes are 2.8 mm from each edge. | Measure the real board before printing the plate. |
 
 ## File Reference
 
@@ -323,6 +327,9 @@ rc-car/
 │       ├── build_model.py   builds the 3D model and checks it
 │       ├── make_drawings.py makes the drawing PDFs
 │       └── render_part.py   makes the part pictures
+├── kicad/main-board/      the main board (main-board.kicad_pcb, 3 saved views in main-board.kicad_pro)
+├── nx/                    NX part files, drawing PDFs and the assembly
+├── stl/                   print files (chassis plate: ChassisPlate2.0)
 ├── firmware/              the car's code (ESP-IDF project)
 │   ├── CMakeLists.txt     names the project
 │   ├── sdkconfig          chip settings (change with idf.py menuconfig)
@@ -338,7 +345,7 @@ rc-car/
     ├── architecture.md    this file
     ├── drawings/          one drawing PDF per printed part, plus all-parts.pdf
     ├── renders/           part pictures (NN-name.png, NN-name-on-car.png)
-    └── sketches/          line drawings of the whole car
+    └── sketches/          car-views.pdf (4 views), car-parts-labeled.pdf (main parts named)
 ```
 
 ```sh
