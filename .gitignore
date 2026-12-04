@@ -8,7 +8,7 @@ firmware/.cache/
 *.py
 __pycache__/
 blender/scripts/
-kicad/main-board/scripts/
+kicad/**/scripts/
 
 # Blender model, kept local for now
 *.blend

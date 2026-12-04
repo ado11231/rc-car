@@ -135,7 +135,7 @@ flowchart LR
 
 * 5 x 7 cm perf board. Parts are soldered in and joined by bare wire underneath.
 * Holes are named by row and column: rows A (back) to X (front), columns 1 (left) to 18 (right).
-* The full board is in KiCad: `kicad/main-board/main-board.kicad_pcb`.
+* The full board is in KiCad: `kicad/perma-proto/perma-proto.kicad_pcb` (old perf board: `kicad/old/main-board/`).
 * Every wire, with where it goes and why, is in `docs/guides/main-board-wiring.pdf`.
 
 Seen from above. Each letter is a pin of that part; `.` is an empty hole.
@@ -327,7 +327,9 @@ rc-car/
 │       ├── build_model.py   builds the 3D model and checks it
 │       ├── make_drawings.py makes the drawing PDFs
 │       └── render_part.py   makes the part pictures
-├── kicad/main-board/      the main board (main-board.kicad_pcb, 3 saved views in main-board.kicad_pro)
+├── kicad/
+│   ├── perma-proto/       the main board (Adafruit Perma-Proto)
+│   └── old/main-board/    the old 5 x 7 cm perf board
 ├── nx/                    NX part files, drawing PDFs and the assembly
 ├── stl/                   print files (chassis plate: ChassisPlate2.0)
 ├── firmware/              the car's code (ESP-IDF project)

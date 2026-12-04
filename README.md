@@ -40,7 +40,7 @@ idf.py build flash monitor
 ## Documentation
 
 * **Design:** [Architecture](docs/architecture.md)
-* **Board:** [KiCad file](kicad/main-board/main-board.kicad_pcb) · [Layout](docs/architecture.md#the-main-board)
+* **Board:** [KiCad file](kicad/perma-proto/perma-proto.kicad_pcb) · [Old perf board](kicad/old/main-board/main-board.kicad_pcb) · [Layout](docs/architecture.md#the-main-board)
 * **Wiring:** [Power](docs/architecture.md#power-wiring) · [Signals](docs/architecture.md#signal-wiring)
 * **Parts:** [NX files](nx/) · [Drawings](nx/pdf/) · [STL files](stl/) · [Parts list](docs/full-parts-list.md)
 * **Assembly:** [NX assembly](nx/assembly/) · [Fasteners](docs/architecture.md#how-the-parts-bolt-together)
