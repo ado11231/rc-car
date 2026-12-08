@@ -8,8 +8,19 @@
 - 1 x 10k resistor
 - 1 x 2S 7.4 V LiPo battery
 - 1 x battery charger
-- 1 x on/off switch
+- 1 x on/off switch (rocker, in the red battery wire)
 - 1 x JST 2-pin plug pair
+
+## Main Board
+
+- 1 x Adafruit Perma-Proto half size (#571)
+- 2 x 8-pin female socket (ESP32-C3)
+- 4 x 6-pin female socket (driver, Mini360)
+- 2 x 2-pin female socket (motors)
+- 1 x 3-pin male header (servo)
+- 1 x 2-pin screw terminal, 5.08 mm (battery)
+- Insulated hookup wire
+- 2 x M3 brass standoff, 4 x M3 screw
 
 ## Motors and Steering
 
@@ -32,3 +43,4 @@
 
 - 1 x breadboard
 - Jumper wires
+- Multimeter

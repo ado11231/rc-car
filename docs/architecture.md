@@ -13,8 +13,7 @@
 6. [The Code](#the-code)
 7. [Build Order](#build-order)
 8. [Safety](#safety)
-9. [Hard Parts](#hard-parts)
-10. [File Reference](#file-reference)
+9. [File Reference](#file-reference)
 
 ## Overview
 
@@ -109,8 +108,8 @@ flowchart LR
     IN2 --> OA
     IN3 --> OB
     IN4 --> OB
-    OA -->|screw terminal| ML
-    OB -->|screw terminal| MR
+    OA -->|motor socket| ML
+    OB -->|motor socket| MR
     G0 -->|servo plug| SV
     DIV --> G3
 
@@ -133,60 +132,45 @@ flowchart LR
 
 ## The Main Board
 
-* 5 x 7 cm perf board. Parts are soldered in and joined by bare wire underneath.
-* Holes are named by row and column: rows A (back) to X (front), columns 1 (left) to 18 (right).
-* The full board is in KiCad: `kicad/perma-proto/perma-proto.kicad_pcb` (old perf board: `kicad/old/main-board/`).
-* Every wire, with where it goes and why, is in `docs/guides/main-board-wiring.pdf`.
+![Main board](renders/main-board.png)
 
-Seen from above. Each letter is a pin of that part; `.` is an empty hole.
+* Adafruit Perma-Proto half size (81 x 51 mm, 30 rows). Each row has two strips of 5 joined holes (A to E, F to J), with a gap in the middle.
+* Four rails run down the long sides. Left: + is battery (outer edge), − is GND. Right: + is 5V (inner), − is GND (outer edge).
+* Every module plugs into sockets, so the ESP32, driver and Mini360 come out without desoldering.
+* Insulated wires on top do the joining. The copper strips do the rest.
+* Row 1 faces the front of the car. The ESP32's USB-C points that way.
+* KiCad file: `kicad/perma-proto/perma-proto.kicad_pcb` (old perf board: `kicad/perfboard-design/`).
 
-```text
-        1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18
-   X     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .     FRONT
-   W     .  .  .  .  .  .  .  .  .  .  E  E  E  E  E  E  E  E
-   V     .  S  .  .  .  .  .  .  .  .  .  1  .  .  1  .  .  .
-   U     .  S  .  .  .  .  .  .  .  .  .  .  .  .  4  .  .  .
-   T     .  S  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
-   S     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
-   R     .  .  .  .  .  .  .  .  .  .  .  .  .  .  4  .  .  .
-   Q     .  .  .  .  .  .  .  .  .  .  E  E  E  E  E  E  E  E
-   P     C  .  C  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
-   O     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
-   N     .  .  .  .  .  .  .  .  .  .  D  D  D  D  D  D  .  .
-   M     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
-   L     .  .  M  .  .  .  M  .  .  .  .  .  .  .  .  .  .  .
-   K     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
-   J     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
-   I     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
-   H     .  .  .  .  .  .  .  .  .  .  D  D  D  D  D  D  .  .
-   G     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
-   F     .  .  M  .  .  .  M  .  .  .  .  .  .  .  .  .  .  .
-   E     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
-   D     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
-   C     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .
-   B     B  .  B  .  .  .  .  .  .  L  .  L  .  R  .  R  .  .
-   A     .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .     BACK
-        1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18
-```
+| Part | Holes |
+| --- | --- |
+| ESP32-C3, on two 8-pin sockets, USB-C toward row 1 | C3 to C10 (G5, G6, G7, G8, G9, G10, G20, G21), G3 to G10 (5V, GND, 3V3, G4, G3, G2, G1, G0) |
+| DRV8833 motor driver (HW-627), on two 6-pin sockets | C13 to C18 (IN1, IN2, VCC, GND, IN3, IN4), G13 to G18 (ULT, OUT4, OUT3, OUT2, OUT1, EEP) |
+| Mini360 5V board, on two 6-pin sockets | IN− C21, IN+ C25, OUT− G21, OUT+ G25 |
+| Empty socket (the Mini360 only uses 4) | C22 to C24, C26, G22 to G24, G26 |
+| Battery screw terminal, openings to the left edge | + C28, − C30 |
+| Servo pins | signal (orange) I10, 5V (red) I11, GND (brown) I12 |
+| Right motor socket | J14 (OUT4), J15 (OUT3) |
+| Left motor socket | J16 (OUT2), J17 (OUT1) |
+| 470uF capacitor | + right + rail, − (stripe) right − rail, row 9 |
+| 47k resistor | E2 (battery +) to F2 (G3) |
+| 10k resistor | J2 (G3) to the right − rail, row 2 |
 
-| Letter | Part | Holes |
+| Wire | From | To |
 | --- | --- | --- |
-| E | ESP32-C3 brain, on 2 sockets, USB toward column 11 | W11 to W18 (5V, GND, 3V3, G4, G3, G2, G1, G0), Q11 to Q18 (G5, G6, G7, G8, G9, G10, G20, G21) |
-| D | DRV8833 motor driver, on 2 sockets | N11 to N16 (IN4, IN3, GND, VCC, IN2, IN1), H11 to H16 (EEP, OUT1, OUT2, OUT3, OUT4, ULT) |
-| M | Mini360 5V board, on 4 sockets | IN- F3, IN+ F7, OUT- L3, OUT+ L7 |
-| B | Battery screw terminal | - B1, + B3 |
-| L | Left motor screw terminal | B10 (OUT1), B12 (OUT2) |
-| R | Right motor screw terminal | B14 (OUT3), B16 (OUT4) |
-| S | Servo plug | GND T2, 5V U2, signal V2 |
-| C | 470uF capacitor | - P1 (stripe), + P3 |
-| 4 | 47k resistor | R15 (battery +) to U15 (G3) |
-| 1 | 10k resistor | V15 (G3) to V12 (GND) |
+| IN4 | D3 (ESP G5) | D18 (driver IN4) |
+| IN3 | E4 (ESP G6) | E17 (driver IN3) |
+| IN1 | B5 (ESP G7) | B13 (driver IN1) |
+| IN2 | A8 (ESP G10) | A14 (driver IN2) |
+| 3.3V | F5 (ESP 3V3) | F18 (driver EEP) |
+| Battery reading | H2 (47k / 10k joint) | H7 (ESP G3) |
+| GND | E21 (left) | F21 (right) |
+| Battery + | A2, A15, A25, A28 | left + rail |
+| GND | A16, A21, A30 | left − rail |
+| 5V | J3, J11, J25 | right + rail |
+| GND | J4, J12, J21 | right − rail |
 
-* Wires underneath never cross. Where a wire passes a pin, it is soldered to it.
-* Two insulated wires run on top, under the brain and the driver (solder them before plugging those in):
-  * 3.3V: S13 to J11, so the driver's EEP pin is on.
-  * Battery +: L10 to N10, a short hop over the ground wire.
-* The motor and battery wires clamp into screw terminals, no plugs.
+* D3–D18, E4–E17, F5–F18 and E21–F21 lie under the modules. Solder them before the sockets go on.
+* Motor plugs: J14 white, J15 red, J16 red, J17 white. The left motor is flipped because it faces the other way.
 
 ## How The Parts Bolt Together
 
@@ -210,10 +194,10 @@ flowchart TB
     end
 
     TRAY ---|"2 M3 x 8"| PLATE
-    BRD ---|"4 M2 x 6"| PLATE
+    BRD ---|"2 M3 standoffs"| PLATE
     BOX ---|"4 M3 x 8"| PLATE
     PLATE ---|"2 M3 x 8"| HOOK
-    PLATE ---|"4 M2 x 8 + nuts"| MOT
+    PLATE ---|"the brackets' own screws"| MOT
     PLATE ---|"its own 2 screws"| SERVO
     PLATE ---|"2 M3 x 8"| BUMP
 
@@ -234,11 +218,15 @@ flowchart TB
 | --- | --- | --- |
 | M3 x 8 | 12 | servo box 4, bumper 4, tow hook 2, battery tray 2 |
 | M3 x 30 + 4 washers | 2 | front wheels |
-| M2 x 8 | 6 | motor brackets 4 (with nuts), servo arm 2 |
-| M2 x 6 | 4 | main board |
-| Inserts | 14 | all M3: plate 6 (3 mm long), servo box 6 + beam 2 (6 mm) |
+| M2 x 8 | 2 | servo arm to beam |
+| Bracket screws (in the bracket bag) | 4 | motor brackets |
+| M3 brass standoff + 2 M3 screws | 2 | main board (one screw up through the plate, one down through the board) |
+| M3 brass inserts | 14 | plate 6, servo box 6, beam 2 |
 
 * The battery tray M3 x 8 pokes out 2 mm under the plate. Check nothing sits there.
+* The 4 printed board posts were sanded off the plate (they matched the old perf board). The Perma-Proto sits on 2 M3 brass standoffs, in holes drilled through the plate.
+* Each motor bracket's back screw goes in a new hole, drilled a little behind the printed one (the printed holes did not line up).
+* Washers are glued to the front bolt heads and beam ends so they stop moving.
 
 ## The Code
 
@@ -298,10 +286,12 @@ flowchart LR
 1. **Code setup.** Install ESP-IDF, set the target to esp32c3, run hello world.
 2. **Breadboard test.** Add one part at a time with its code: Wi-Fi page, servo, motors, 5V board, battery reading, auto stop.
 3. **Print and test fit.** Plate first, then the beam. Melt in the inserts.
-4. **Solder the main board.** Check 5V with the multimeter before the brain goes in.
-5. **Put it together.** Motors, servo, beam, wheels, tray, servo box, bumper, hook.
-6. **Wire it up.** Motors, battery, switch, servo.
-7. **Drive it.**
+4. **Solder the main board.** Hidden wires, sockets, parts, then the top wires. Meter test every step (no power).
+5. **Check 5V.** Only the Mini360 plugged in, battery on: 5.1V on the servo pins.
+6. **Put it together.** Motors, servo, beam, wheels, tray, servo box, bumper, hook.
+7. **Center the servo.** Arm off, power on (it goes to center), power off, arm on straight across.
+8. **Wire it up.** Motors, battery, switch, servo. Wheels up for the first run.
+9. **Drive it.**
 
 ## Safety
 
@@ -309,12 +299,6 @@ flowchart LR
 * **Check 5V first.** Measure the 5V board before the brain goes in.
 * **No power while soldering.** Unplug the battery.
 * **Charge with its own charger.** Stop driving when the phone says the battery is low (about 6.6V).
-
-## Hard Parts
-
-| Problem | Plan |
-| --- | --- |
-| Screw terminal pins may not fit the perf board holes. | Drill those holes with a 1.2 mm bit. |
 
 ## File Reference
 
@@ -328,10 +312,13 @@ rc-car/
 │       ├── make_drawings.py makes the drawing PDFs
 │       └── render_part.py   makes the part pictures
 ├── kicad/
-│   ├── perma-proto/       the main board (Adafruit Perma-Proto)
-│   └── old/main-board/    the old 5 x 7 cm perf board
+│   ├── README.md          how to open the board and load its colours
+│   ├── aliftmobile-colors.json  KiCad colour theme for the board
+│   ├── perma-proto/       the main board (Adafruit Perma-Proto, as built)
+│   └── perfboard-design/  the old 5 x 7 cm perf board design (not built)
 ├── nx/                    NX part files, drawing PDFs and the assembly
 ├── stl/                   print files (chassis plate: ChassisPlate2.0)
+├── sim/                   Wokwi simulation of the steering, motor and battery code
 ├── firmware/              the car's code (ESP-IDF project)
 │   ├── CMakeLists.txt     names the project
 │   ├── sdkconfig          chip settings (change with idf.py menuconfig)
@@ -345,6 +332,7 @@ rc-car/
 │       └── assets/index.html  the joystick page
 └── docs/
     ├── architecture.md    this file
+    ├── assembly/          build guides: 1 brass inserts, 2 board soldering, 3 board wiring, 4 car assembly
     ├── drawings/          one drawing PDF per printed part, plus all-parts.pdf
     ├── renders/           part pictures (NN-name.png, NN-name-on-car.png)
     └── sketches/          car-views.pdf (4 views), car-parts-labeled.pdf (main parts named)
