@@ -408,7 +408,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "main-board.kicad_pro",
+    "filename": "perfboard-design.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -457,8 +457,8 @@
     "legacy_lib_list": [],
     "top_level_sheets": [
       {
-        "filename": "main-board.kicad_sch",
-        "name": "main-board",
+        "filename": "perfboard-design.kicad_sch",
+        "name": "perfboard-design",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ]
