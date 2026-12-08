@@ -14,11 +14,12 @@ kicad/**/scripts/
 *.blend
 *.blend1
 
-# Wokwi simulator, kept local
-sim/
-
-# Generated guide PDFs, kept local
-docs/guides/
+# Wokwi simulator build output, made again by idf.py build
+sim/build/
+sim/managed_components/
+sim/sdkconfig
+sim/sdkconfig.old
+sim/dependencies.lock
 
 # KiCad local files (view settings, lock files, backups, autosaves)
 *.kicad_prl
