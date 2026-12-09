@@ -170,7 +170,7 @@ flowchart LR
 | GND | J4, J12, J21 | right − rail |
 
 * D3–D18, E4–E17, F5–F18 and E21–F21 lie under the modules. Solder them before the sockets go on.
-* Motor plugs: J14 white, J15 red, J16 red, J17 white. The left motor is flipped because it faces the other way.
+* Motor plugs: J14 red, J15 white, J16 white, J17 red. The left motor is flipped because it faces the other way.
 
 ## How The Parts Bolt Together
 
